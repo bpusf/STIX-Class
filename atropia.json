@@ -1,0 +1,163 @@
+{
+    "type": "bundle",
+    "id": "bundle--cfc8b503-da46-4efa-ad79-7ff1a3537550",
+    "objects": [
+        {
+            "type": "identity",
+            "spec_version": "2.1",
+            "id": "identity--44934e07-0592-486c-a7dd-44d4d389aad8",
+            "created": "2025-03-01T09:00:00.000Z",
+            "modified": "2025-03-01T09:00:00.000Z",
+            "name": "Atropia National Cyber Directorate",
+            "identity_class": "organization",
+            "sectors": [
+                "government"
+            ]
+        },
+        {
+            "type": "identity",
+            "spec_version": "2.1",
+            "id": "identity--e30a1d87-44a7-41c0-826f-ddd2924e94dc",
+            "created": "2025-03-01T09:00:00.000Z",
+            "modified": "2025-03-01T09:00:00.000Z",
+            "name": "Atropian Ministry of Energy",
+            "identity_class": "organization",
+            "sectors": [
+                "government",
+                "energy"
+            ]
+        },
+        {
+            "type": "threat-actor",
+            "spec_version": "2.1",
+            "id": "threat-actor--5de52f5b-9242-40ec-b50a-deb1bbbe58dd",
+            "created": "2025-03-01T09:00:00.000Z",
+            "modified": "2025-03-01T09:00:00.000Z",
+            "name": "GLACIER SERPENT",
+            "description": "Suspected Donovian state-sponsored actor targeting Atropian and Gorgan critical infrastructure.",
+            "threat_actor_types": [
+                "nation-state"
+            ],
+            "aliases": [
+                "Frostbite Group"
+            ],
+            "roles": [
+                "agent"
+            ],
+            "sophistication": "advanced",
+            "resource_level": "government",
+            "primary_motivation": "organizational-gain"
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--d5647f98-411d-440d-9ca2-1774a765c61b",
+            "created": "2025-03-01T09:00:00.000Z",
+            "modified": "2025-03-01T09:00:00.000Z",
+            "name": "Spearphishing Attachment",
+            "description": "Adversary emails a malicious attachment to a specific target to gain execution.",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1566/001/",
+                    "external_id": "T1566.001"
+                }
+            ]
+        },
+        {
+            "type": "malware",
+            "spec_version": "2.1",
+            "id": "malware--6f8fc10c-3f01-4cfd-8aec-f6e35d4ac14c",
+            "created": "2025-03-01T09:00:00.000Z",
+            "modified": "2025-03-01T09:00:00.000Z",
+            "name": "STEPPERAT",
+            "description": "Modular remote-access trojan delivered via a malicious document dropper.",
+            "malware_types": [
+                "remote-access-trojan"
+            ],
+            "is_family": true
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--86dd48fe-e226-4449-abf9-5c2f8073ec6c",
+            "created": "2025-03-01T09:00:00.000Z",
+            "modified": "2025-03-01T09:00:00.000Z",
+            "name": "GLACIER SERPENT C2 domain",
+            "description": "Command-and-control domain contacted by STEPPERAT beacons.",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[domain-name:value = 'glacier-c2.example']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2025-03-01T09:00:00Z"
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--df82004e-feda-405d-a173-0057e39f2876",
+            "created": "2025-03-01T09:00:00.000Z",
+            "modified": "2025-03-01T09:00:00.000Z",
+            "name": "STEPPERAT dropper (SHA-256)",
+            "description": "Hash of the malicious document dropper that installs STEPPERAT.",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '8d7a6e6be45028de8ca0ee418cf5609232ad81297e05cca787ac2a51d208fe32']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2025-03-01T09:00:00Z"
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--304912bd-3519-4d0b-9a61-1cdf85e8ce08",
+            "created": "2025-03-01T09:00:00.000Z",
+            "modified": "2025-03-01T09:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--86dd48fe-e226-4449-abf9-5c2f8073ec6c",
+            "target_ref": "malware--6f8fc10c-3f01-4cfd-8aec-f6e35d4ac14c"
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--f5e03e12-40ec-4db8-9623-74f936d738ab",
+            "created": "2025-03-01T09:00:00.000Z",
+            "modified": "2025-03-01T09:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--df82004e-feda-405d-a173-0057e39f2876",
+            "target_ref": "malware--6f8fc10c-3f01-4cfd-8aec-f6e35d4ac14c"
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--d96a7588-ddc8-410a-b23c-eff0eed74481",
+            "created": "2025-03-01T09:00:00.000Z",
+            "modified": "2025-03-01T09:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "threat-actor--5de52f5b-9242-40ec-b50a-deb1bbbe58dd",
+            "target_ref": "malware--6f8fc10c-3f01-4cfd-8aec-f6e35d4ac14c"
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--86dad28c-3853-4f26-a340-30f5c4adf3a6",
+            "created": "2025-03-01T09:00:00.000Z",
+            "modified": "2025-03-01T09:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "threat-actor--5de52f5b-9242-40ec-b50a-deb1bbbe58dd",
+            "target_ref": "attack-pattern--d5647f98-411d-440d-9ca2-1774a765c61b"
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--7f73651b-59fc-4d51-9648-6c843958fe2d",
+            "created": "2025-03-01T09:00:00.000Z",
+            "modified": "2025-03-01T09:00:00.000Z",
+            "relationship_type": "targets",
+            "source_ref": "threat-actor--5de52f5b-9242-40ec-b50a-deb1bbbe58dd",
+            "target_ref": "identity--e30a1d87-44a7-41c0-826f-ddd2924e94dc"
+        }
+    ]
+}
